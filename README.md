@@ -1,7 +1,7 @@
 ﻿# Touch Bar for Windows (MacBook Pro Edition)
 
 <p align="center">
-  <a href="https://github.com/Gleb200/MacBook-TouchBar-Windows/releases"><img src="https://img.shields.io/badge/release-v1.0.2-blue.svg" alt="Release" /></a>
+  <a href="https://github.com/Gleb200/MacBook-TouchBar-Windows/releases"><img src="https://img.shields.io/badge/release-v1.0.3-blue.svg" alt="Release" /></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-informational.svg" alt="Platform: Windows 10 | 11 (x64)" />
   <img src="https://img.shields.io/badge/.NET-Core%203.0%20%2F%203.1-purple.svg" alt=".NET Core 3.0 / 3.1" />
@@ -13,6 +13,17 @@
 Renders custom UI directly to the Touch Bar hardware framebuffer at smooth 60 FPS with zero lag, bringing native media control, intelligent audio device tracking, an adaptive running apps switcher dock with touch gestures, interactive pets, multi-source CPU thermals, and MacBook hardware integrations.
 
 Supports all Touch Bar MacBook Pro models (13", 15", 16" from 2016 through 2020 with Apple T1 and T2 Security Chips).
+
+---
+
+## What's new in v1.0.3
+
+### English UI & User Experience Polish
+
+- **Fully English GUI scripts:** All `.bat` and `.ps1` scripts now display English text by default, making the installer and manager accessible to a broader audience.
+- **TouchBar.exe verification on launch:** After starting TouchBar.exe, the launcher checks via `tasklist` whether the process is still running. If it crashed immediately, it displays the contents of `crash.log` and `%LOCALAPPDATA%\TouchBar\crash.log`.
+- **Enhanced crash logging:** DFRContentHost now logs full stack traces to both `crash.log` in the application folder and `%LOCALAPPDATA%\TouchBar\crash.log`, making debugging issues much easier.
+- **Polished release structure:** The archive now contains only essential files: `TouchBar.exe` (self-contained, with requireAdministrator manifest), `TouchBarSetup.bat` (interactive setup wizard), `Driver/` folder with `.inf`, `.sys`, `.cat`, and `Manager.ps1`, plus `README.md` and `LICENSE`.
 
 ---
 
@@ -212,14 +223,14 @@ An automatic multi-source thermal engine that gracefully falls back across senso
 > **Driver & Certificate are bundled in the release:** The `DFRDisplayKm` driver, its security certificate, and diagnostic tools are all bundled in the release archive in the `Driver/` folder! You do **not** need to download them separately.
 
 1. **Download & Extract Release:**
-   * Download the latest **`TouchBar-Windows-v1.0.2-win64.zip`** from **[Releases](https://github.com/Gleb200/MacBook-TouchBar-Windows/releases)**.
-   * Extract the ZIP archive into a permanent folder (e.g. `C:\Program Files\TouchBar` or anywhere on your SSD).
+    * Download the latest **`TouchBar-Windows-v1.0.3-win64.zip`** from **[Releases](https://github.com/Gleb200/MacBook-TouchBar-Windows/releases)**.
+    * Extract the ZIP archive into a permanent folder (e.g. `C:\Program Files\TouchBar` or anywhere on your SSD).
 
-2. **Run Intelligent Setup (Automated 1-Click):**
-   * Right-click **`TouchBar.bat`** and select **Run as administrator** (or run `TouchBar.bat install`).
-   * The script will automatically verify your system environment, import `DFRDisplayKm.cer` into Windows **Trusted Root** and **Trusted Publishers** (preventing Code 52 errors), register `DFRDisplayKm.inf` into the Windows DriverStore, and switch the Apple T2 iBridge USB controller (`USB\VID_05AC&PID_8302`) into Touch Bar Display mode.
-   * Before replacing `DFRDisplayKm.sys` the installer now stops the `DFRDisplayKm` kernel service, so the old *"file is being used by another process"* error no longer breaks the installation. If Windows still keeps the file locked, the replacement is scheduled for the next reboot automatically.
-   * If Test Mode was just enabled, **reboot Windows** when the installer asks. The driver cannot load before that reboot.
+2. **Run the Setup Wizard:**
+    * Double-click **`TouchBarSetup.bat`** and select language.
+    * The wizard will check Test Mode status, driver installation state, and guide you through any missing steps.
+    * Or run **`TouchBarSetup.bat install`** for automatic driver installation.
+    * Alternative: Right-click **`TouchBar.exe`** and select "Run as administrator" for the embedded setup flow.
 
 3. **Launch Touch Bar:**
    * Double-click **`TouchBar.exe`** (or run `TouchBar.bat start`).
