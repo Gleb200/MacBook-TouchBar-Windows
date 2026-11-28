@@ -4,6 +4,24 @@
     <TargetFramework>netcoreapp3.1</TargetFramework>
     <AssemblyName>TouchBar</AssemblyName>
     <ApplicationIcon>app.ico</ApplicationIcon>
+    
+    <!-- Version info -->
+    <Version>1.0.3.0</Version>
+    <AssemblyVersion>1.0.3.0</AssemblyVersion>
+    <FileVersion>1.0.3.0</FileVersion>
+    <ProductVersion>1.0.3.0</ProductVersion>
+    <Authors>Gleb200</Authors>
+    <Company>Gleb200</Company>
+    <Product>MacBook Touch Bar Control Suite</Product>
+    
+    <!-- Single-File self-contained publish -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Security.Principal.Windows" Version="4.7.0" />

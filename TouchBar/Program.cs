@@ -21,6 +21,13 @@ namespace TouchBarLauncher
         [STAThread]
         static void Main(string[] args)
         {
+            // Check if running as administrator
+            if (!IsAdmin())
+            {
+                RestartElevated(args);
+                return;
+            }
+
             try
             {
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
@@ -137,6 +144,40 @@ namespace TouchBarLauncher
                 Process.Start(psi);
             }
             catch { }
+        }
+
+        private static bool IsAdmin()
+        {
+            try
+            {
+                var id = WindowsIdentity.GetCurrent();
+                var p = new WindowsPrincipal(id);
+                return p.IsInRole(WindowsBuiltInRole.Administrator);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static void RestartElevated(string[] args)
+        {
+            try
+            {
+                string exePath = Process.GetCurrentProcess().MainModule?.FileName ?? System.Reflection.Assembly.GetExecutingAssembly().Location;
+                var psi = new ProcessStartInfo
+                {
+                    FileName = exePath,
+                    Arguments = string.Join(" ", args),
+                    UseShellExecute = true,
+                    Verb = "runas"
+                };
+                Process.Start(psi);
+            }
+            catch
+            {
+                // User cancelled UAC or failed to elevate
+            }
         }
     }
 }
